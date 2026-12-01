@@ -1,0 +1,45 @@
+name: Build Oracle datasource
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.23.x'
+          cache: false
+      - name: Build and test
+        env:
+          TARGET_OS: linux
+          TARGET_ARCH: amd64
+          GOTOOLCHAIN: auto
+        run: bash build.sh
+      - name: Package plugin
+        run: |
+          test -s dist/module.js
+          test -s dist/plugin.json
+          test -x dist/gpx_oracle_linux_amd64
+          mkdir -p package/custom-oracle-datasource
+          cp -a dist/. package/custom-oracle-datasource/
+          cd package
+          zip -r oracle-grafana-plugin-v0.2.1-linux-amd64.zip custom-oracle-datasource
+          sha256sum oracle-grafana-plugin-v0.2.1-linux-amd64.zip > oracle-grafana-plugin-v0.2.1-linux-amd64.zip.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: oracle-grafana-plugin-v0.2.1-linux-amd64
+          path: |
+            package/*.zip
+            package/*.sha256
+          if-no-files-found: error
+          retention-days: 30

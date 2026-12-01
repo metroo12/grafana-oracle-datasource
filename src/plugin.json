@@ -1,0 +1,30 @@
+{
+  "$schema": "https://grafana.com/static/img/plugins/plugin.schema.json",
+  "type": "datasource",
+  "name": "Oracle SQL (Custom)",
+  "id": "custom-oracle-datasource",
+  "backend": true,
+  "executable": "gpx_oracle",
+  "metrics": true,
+  "alerting": false,
+  "info": {
+    "description": "Oracle SQL datasource for self-managed Grafana",
+    "author": {
+      "name": "Custom"
+    },
+    "keywords": [
+      "oracle",
+      "sql"
+    ],
+    "logos": {
+      "small": "img/logo.svg",
+      "large": "img/logo.svg"
+    },
+    "version": "0.2.1",
+    "updated": "2026-12-01"
+  },
+  "dependencies": {
+    "grafanaDependency": ">=12.3.0 <13.0.0",
+    "plugins": []
+  }
+}
